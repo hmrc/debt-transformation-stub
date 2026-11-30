@@ -31,10 +31,10 @@ import scala.util.Using
 final class InterestForecastingRulesGeneratorSpec extends AnyFreeSpec {
   ".execute" - {
     object FileInputs {
-      def forbidden(implicit pos: Position): FileInput =
+      def forbidden: FileInput =
         (filename: String) => fail(s"Test does not allow reading files. Tried reading file: ${Json.toJson(filename)}")
 
-      def fileReadOnlyOnce(filename: String, input: String)(implicit pos: Position): FileInput = {
+      def fileReadOnlyOnce(filename: String, input: String): FileInput = {
         val wholeInputEachTimeMutable: Iterator[String] =
           Iterator(input) ++
             Iterator.continually(s"Test does not allow reading file more than once: ${Json.toJson(filename)}")
@@ -46,12 +46,12 @@ final class InterestForecastingRulesGeneratorSpec extends AnyFreeSpec {
     }
 
     object ConsoleInputs {
-      def forbidden(implicit pos: Position): ConsoleInput =
+      def forbidden: ConsoleInput =
         new ConsoleInput {
           def stdin: Iterator[String] = fail("Test does not allow reading from stdin.")
         }
 
-      def fromExactString(consoleInput: String)(implicit pos: Position): ConsoleInput =
+      def fromExactString(consoleInput: String): ConsoleInput =
         new ConsoleInput {
           def stdin: Iterator[String] =
             consoleInput.split("\n").iterator ++
@@ -60,15 +60,14 @@ final class InterestForecastingRulesGeneratorSpec extends AnyFreeSpec {
     }
 
     object ApplicationInputs {
-      def consoleFromExactString(stdinContent: String)(implicit pos: Position): ApplicationInput =
+      def consoleFromExactString(stdinContent: String): ApplicationInput =
         ApplicationInput(FileInputs.forbidden, ConsoleInputs.fromExactString(stdinContent))
 
-      def oneFileAtMostOnce(filename: String, fileContent: String)(implicit pos: Position): ApplicationInput =
+      def oneFileAtMostOnce(filename: String, fileContent: String): ApplicationInput =
         ApplicationInput(FileInputs.fileReadOnlyOnce(filename, fileContent), ConsoleInputs.forbidden)
     }
-
     object ConsoleOutputs {
-      def forbidden(implicit pos: Position): ConsoleOutput =
+      def forbidden: ConsoleOutput =
         (text: String) => fail(s"Test does not allow writing to stdout. Tried writing: ${Json.toJson(text)}")
 
       def atomicCollector(storage: AtomicReference[String]): ConsoleOutput =

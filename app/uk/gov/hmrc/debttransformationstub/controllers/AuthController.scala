@@ -33,7 +33,8 @@ class AuthController @Inject() (environment: Environment, cc: ControllerComponen
   private lazy val logger = new RequestAwareLogger(this.getClass)
 
   def getAccessToken(): Action[Map[String, Seq[String]]] = Action(parse.tolerantFormUrlEncoded).async {
-    implicit request: Request[Map[String, Seq[String]]] =>
+    (request: Request[Map[String, Seq[String]]]) =>
+      given Request[Map[String, Seq[String]]] = request
       val clientIdFileMapping = Map(
         "scheduler-stub-client-id"     -> "scheduled-bearer-token.json",
         "stub-client-id"               -> "non-scheduled-bearer-token.json",
@@ -71,7 +72,7 @@ class AuthController @Inject() (environment: Environment, cc: ControllerComponen
   private def returnClientIdNotMappedError(
     clientIdFileMapping: Map[String, String],
     maybeClientId: List[String]
-  )(implicit hc: HeaderCarrier): Future[Result] = {
+  )(using hc: HeaderCarrier): Future[Result] = {
     val errorMessage =
       s"client id was not mapped, got $maybeClientId, valid options ${clientIdFileMapping.keys}"
     logger.error(errorMessage)
