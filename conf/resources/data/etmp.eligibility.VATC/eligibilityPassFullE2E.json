@@ -13,7 +13,7 @@
       "addressLine2": "FGHIJ Town",
       "countryCode": "GB",
       "rls": false,
-      "emailAddress": "joe@snailmail.com",
+      "emailAddress": "firstname@example.com",
       "postcodeHistory": [
           {
             "addressPostcode": "BB1 1BB",

@@ -20,7 +20,7 @@
         "addressType": "PPOB",
         "rls": false,
         "addressLine1": "string",
-        "emailAddress": "joe@snailmail.com",
+        "emailAddress": "firstname@example.com",
         "postcodeHistory": [
           {
             "addressPostcode": "BB1 1BB",
@@ -119,7 +119,7 @@
           "telephoneNumber": "020 7946 0000",
           "fax": "020 7946 0999",
           "mobile": "07700 900000",
-          "email": "agent1@gmail.com"
+          "email": "test@example.com"
         },
         "country": "string"
       }

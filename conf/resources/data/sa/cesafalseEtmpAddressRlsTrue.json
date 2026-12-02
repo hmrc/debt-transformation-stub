@@ -86,7 +86,7 @@
       {
         "addressType": "XXDefault",
         "addressLine1": "1 ABCDE Street",
-        "emailAddress": "joe@snailmail.com",
+        "emailAddress": "firstname@example.com",
         "postcodeDate": "2022-05-22",
         "rls": true,
         "postCode": "AA1 1AA",

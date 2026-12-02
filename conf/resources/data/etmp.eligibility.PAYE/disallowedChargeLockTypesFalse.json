@@ -30,7 +30,7 @@
   ],
   "customerDetails": [
     {
-      "emailAddress": "joe@snailmail.com"
+      "emailAddress": "firstname@example.com"
     }
   ],
   "individualDetails": {
@@ -55,7 +55,7 @@
         "telephoneNumber": "020 7946 0000",
         "fax": "020 7946 0999",
         "mobile": "07700 900000",
-        "emailAddress": "joe@snailmail.com",
+        "emailAddress": "firstname@example.com",
         "altFormat": "123"
       },
       "postCode": "AA1 1AA",
@@ -87,7 +87,7 @@
         "telephoneNumber": "020 7946 0000",
         "fax": "020 7946 0999",
         "mobile": "07700 900000",
-        "emailAddress": "joe@snailmail.com",
+        "emailAddress": "firstname@example.com",
         "altFormat": "123"
       },
       "postCode": "AA1 1AA",
