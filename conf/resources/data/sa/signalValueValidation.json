@@ -20,7 +20,7 @@
         "addressType": "PPOB",
         "addressLine1": "string",
         "rls": false,
-        "emailAddress": "joe@snailmail.com",
+        "emailAddress": "firstname@example.com",
         "postcodeHistory": [
           {
             "addressPostcode": "BB1 1BB",
@@ -84,7 +84,7 @@
         "addressType": "PPOB",
         "addressLine1": "string",
         "rls": false,
-        "emailAddress": "joe@snailmail.com",
+        "emailAddress": "firstname@example.com",
         "postcodeHistory": [
           {
             "addressPostcode": "BB1 1BB",
