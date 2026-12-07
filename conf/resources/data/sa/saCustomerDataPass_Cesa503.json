@@ -116,7 +116,7 @@
           "telephoneNumber": "0302 400 4859",
           "fax": "0302 989 2453",
           "mobile": "07984958691",
-          "email": "agent1@gmail.com"
+          "email": "test@example.com"
         },
         "postCode": "string",
         "country": "string"
