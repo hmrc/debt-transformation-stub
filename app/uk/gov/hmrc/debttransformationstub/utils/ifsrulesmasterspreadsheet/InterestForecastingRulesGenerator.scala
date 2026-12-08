@@ -40,39 +40,57 @@ object InterestForecastingRulesGenerator {
   final case class ParsedArgs(
     inputSettings: ParsedArgs.InputSettings,
     outputFormat: ParsedArgs.OutputFormat,
-    outputLocation: ParsedArgs.OutputLocation
+    outputLocation: ParsedArgs.OutputLocation,
+    chunkSize: Int = ParsedArgs.defaultChunkSize
   )
   object ParsedArgs {
-    def parse(args: Vector[String]): ParsedArgs =
-      args.sorted match {
-        case Vector(inputArg @ s"--input-$_", formatArg @ s"--output-format=$_", outputLocArg @ s"--output=$_") =>
-          val inputSettings =
-            inputArg match {
-              case "--input-console-tsv"     => InputSettings.ConsoleTsv(inputTerminator = "END_INPUT")
-              case s"--input-file=$filePath" => InputSettings.FromFile(filePath = filePath)
-              case wrongArgs => throw new IllegalArgumentException(s"Unknown input args: ${Json.toJson(wrongArgs)}")
-            }
+    private val defaultChunkSize: Int = 50
 
-          val outputFormat =
-            formatArg match {
-              case "--output-format=ifs-scala-config"  => OutputFormat.IfsScalaConfig
-              case "--output-format=application-conf"  => OutputFormat.ApplicationConf
-              case "--output-format=production-config" => OutputFormat.ProductionConfig
-              case wrongArgs                           =>
-                throw new IllegalArgumentException(s"Unknown output format args: ${Json.toJson(wrongArgs)}")
-            }
+    def parse(args: Vector[String]): ParsedArgs = {
+      val (chunkArgs, otherArgs) = args.partition(_.startsWith("--chunk-size="))
 
-          val outputLocation =
-            outputLocArg match {
-              case "--output=console" => OutputLocation.Console
-              case wrongArgs          =>
-                throw new IllegalArgumentException(s"Unknown output location args: ${Json.toJson(wrongArgs)}")
-            }
+      val chunkSize: Int =
+        chunkArgs match {
+          case Vector()                       => defaultChunkSize
+          case Vector(s"--chunk-size=$value") =>
+            value.toIntOption
+              .filter(_ > 0)
+              .getOrElse(throw new IllegalArgumentException(s"Invalid chunk size, must be a positive integer: $value"))
+          case wrongArgs => throw new IllegalArgumentException(s"Multiple chunk size args: ${Json.toJson(wrongArgs)}")
+        }
 
-          ParsedArgs(inputSettings, outputFormat, outputLocation)
+      val parsed: ParsedArgs =
+        otherArgs.sorted match {
+          case Vector(inputArg @ s"--input-$_", formatArg @ s"--output-format=$_", outputLocArg @ s"--output=$_") =>
+            val inputSettings =
+              inputArg match {
+                case "--input-console-tsv"     => InputSettings.ConsoleTsv(inputTerminator = "END_INPUT")
+                case s"--input-file=$filePath" => InputSettings.FromFile(filePath = filePath)
+                case wrongArgs => throw new IllegalArgumentException(s"Unknown input args: ${Json.toJson(wrongArgs)}")
+              }
 
-        case wrongArgs => throw new IllegalArgumentException(s"Unknown args: ${Json.toJson(wrongArgs)}")
-      }
+            val outputFormat =
+              formatArg match {
+                case "--output-format=ifs-scala-config"  => OutputFormat.IfsScalaConfig
+                case "--output-format=application-conf"  => OutputFormat.ApplicationConf
+                case "--output-format=production-config" => OutputFormat.ProductionConfig
+                case wrongArgs                           =>
+                  throw new IllegalArgumentException(s"Unknown output format args: ${Json.toJson(wrongArgs)}")
+              }
+
+            val outputLocation =
+              outputLocArg match {
+                case "--output=console" => OutputLocation.Console
+                case wrongArgs          =>
+                  throw new IllegalArgumentException(s"Unknown output location args: ${Json.toJson(wrongArgs)}")
+              }
+
+            ParsedArgs(inputSettings, outputFormat, outputLocation)
+
+          case wrongArgs => throw new IllegalArgumentException(s"Unknown args: ${Json.toJson(wrongArgs)}")
+        }
+      parsed.copy(chunkSize = chunkSize)
+    }
 
     sealed trait InputSettings
     object InputSettings {
@@ -102,11 +120,11 @@ final class InterestForecastingRulesGenerator(implicit io: InputOutput) {
   }
 
   private def executeWithParsedArgs(args: ParsedArgs): Unit = {
-    val ParsedArgs(inputSettings, outputFormat, outputLocation) = args
+    val ParsedArgs(inputSettings, outputFormat, outputLocation, chunkSize) = args
 
     val parsedMasterData = readRulesMasterData(inputSettings)
 
-    val result = generateIfsRules(outputFormat, parsedMasterData)
+    val result = generateIfsRules(outputFormat, chunkSize, parsedMasterData)
 
     outputLocation match {
       case ParsedArgs.OutputLocation.Console =>
@@ -145,10 +163,10 @@ final class InterestForecastingRulesGenerator(implicit io: InputOutput) {
     result
   }
 
-  private def generateIfsRules(outputFormat: OutputFormat, data: IfsRulesMasterData): Seq[String] =
+  private def generateIfsRules(outputFormat: OutputFormat, chunkSize: Int, data: IfsRulesMasterData): Seq[String] =
     outputFormat match {
       case OutputFormat.IfsScalaConfig =>
-        InterestForecastingConfigBuilder.OutputGenerators.ifsScalaConfig(data)
+        InterestForecastingConfigBuilder.OutputGenerators.ifsScalaConfig(data, chunkSize)
       case OutputFormat.ApplicationConf =>
         InterestForecastingConfigBuilder.OutputGenerators.ifsApplicationConf(data)
       case OutputFormat.ProductionConfig =>

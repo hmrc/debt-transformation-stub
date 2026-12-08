@@ -231,17 +231,19 @@ final class InterestForecastingRulesGeneratorSpec extends AnyFreeSpec {
                     |object BusinessRulesConfiguration {
                     |  // This is the business config.
                     |  // Declared as a val so that if it throws, it has every opportunity to be noticed.
-                    |  val businessProvidedRules: DebtRules = DebtRules.createOrThrow(
-                    |    distinctRules = Vector(
-                    |      DebtRule(
-                    |        DebtIdentifier(MainTransType("1520"), SubTransType("1090")),
-                    |        DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false)
-                    |      ),
-                    |      DebtRule(
-                    |        DebtIdentifier(MainTransType("4530"), SubTransType("3190")),
-                    |        DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false, useChargeReference = true)
-                    |      )
+                    |  def ruleSet0: Vector[DebtRule] = Vector(
+                    |    DebtRule(
+                    |      DebtIdentifier(MainTransType("1520"), SubTransType("1090")),
+                    |      DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false)
+                    |    ),
+                    |    DebtRule(
+                    |      DebtIdentifier(MainTransType("4530"), SubTransType("3190")),
+                    |      DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false, useChargeReference = true)
                     |    )
+                    |  )
+                    |
+                    |  val businessProvidedRules: DebtRules = DebtRules.createOrThrow(
+                    |    distinctRules = ruleSet0
                     |  )
                     |
                     |}
@@ -293,7 +295,8 @@ final class InterestForecastingRulesGeneratorSpec extends AnyFreeSpec {
               args = Vector(
                 "--input-console-tsv",
                 "--output-format=ifs-scala-config",
-                "--output=console"
+                "--output=console",
+                "--chunk-size=10"
               )
             )
 
@@ -315,53 +318,58 @@ final class InterestForecastingRulesGeneratorSpec extends AnyFreeSpec {
                   |object BusinessRulesConfiguration {
                   |  // This is the business config.
                   |  // Declared as a val so that if it throws, it has every opportunity to be noticed.
-                  |  val businessProvidedRules: DebtRules = DebtRules.createOrThrow(
-                  |    distinctRules = Vector(
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("1045"), SubTransType("1090")),
-                  |        DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false, useChargeReference = true)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("1520"), SubTransType("1090")),
-                  |        DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("1525"), SubTransType("1000")),
-                  |        DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("2000"), SubTransType("1000")),
-                  |        DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false, useChargeReference = false)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("4530"), SubTransType("3190")),
-                  |        DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false, useChargeReference = true)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("4620"), SubTransType("1175")),
-                  |        DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = true, useChargeReference = true)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("4700"), SubTransType("1174")),
-                  |        DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false, useChargeReference = false)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("4910"), SubTransType("1005")),
-                  |        DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false, useChargeReference = false)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("4910"), SubTransType("1007")),
-                  |        DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("4920"), SubTransType("1553")),
-                  |        DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false)
-                  |      ),
-                  |      DebtRule(
-                  |        DebtIdentifier(MainTransType("6010"), SubTransType("1554")),
-                  |        DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = true)
-                  |      )
+                  |  def ruleSet0: Vector[DebtRule] = Vector(
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("1045"), SubTransType("1090")),
+                  |      DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false, useChargeReference = true)
+                  |    ),
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("1520"), SubTransType("1090")),
+                  |      DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false)
+                  |    ),
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("1525"), SubTransType("1000")),
+                  |      DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false)
+                  |    ),
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("2000"), SubTransType("1000")),
+                  |      DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false, useChargeReference = false)
+                  |    ),
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("4530"), SubTransType("3190")),
+                  |      DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = false, useChargeReference = true)
+                  |    ),
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("4620"), SubTransType("1175")),
+                  |      DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = true, useChargeReference = true)
+                  |    ),
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("4700"), SubTransType("1174")),
+                  |      DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false, useChargeReference = false)
+                  |    ),
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("4910"), SubTransType("1005")),
+                  |      DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false, useChargeReference = false)
+                  |    ),
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("4910"), SubTransType("1007")),
+                  |      DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false)
+                  |    ),
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("4920"), SubTransType("1553")),
+                  |      DebtRuleProperties(InterestRateRef.standard, interestOnlyDebt = false)
                   |    )
+                  |  )
+                  |
+                  |  def ruleSet1: Vector[DebtRule] = Vector(
+                  |    DebtRule(
+                  |      DebtIdentifier(MainTransType("6010"), SubTransType("1554")),
+                  |      DebtRuleProperties(InterestRateRef.zero, interestOnlyDebt = true)
+                  |    )
+                  |  )
+                  |
+                  |  val businessProvidedRules: DebtRules = DebtRules.createOrThrow(
+                  |    distinctRules = ruleSet0 ++ ruleSet1
                   |  )
                   |
                   |}
