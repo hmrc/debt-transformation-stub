@@ -147,6 +147,11 @@ Only one supported value exists at the moment, but we may one day allow the tool
 
 Provided if the desired output is to be printed to the console.
 
+### Chunk Size Argument `--chunk-size=<int>`
+Optional - Used to break the `DebtRules` into groups of `<int>` size. Defaults to 50 if not present.
+
+Needed as the JVM has a limit of 64kb on the bytecode of methods. Generating one large block of `DebtRules` breaches this size limit.
+
 ## SA E2E Stub Data added as part of DTD-3877
 
 | Microservice | UTR        | API Call                 | Response | Test Thread |
