@@ -122,16 +122,6 @@
         "signalType": "Transitioned to CDCS",
         "signalValue": "True",
         "signalDescription": "ETMP Transitioned to CDCS signal type"
-      },
-      {
-        "signalType": "YEAR OF MIGRATION",
-        "signalValue": "2024",
-        "signalDescription": "ETMP ITSA MigraTed signal type"
-      },
-      {
-        "signalType": "YEAR OF MIGRATION",
-        "signalValue": "2024",
-        "signalDescription": "ETMP ITSA MigraTed signal type"
       }
     ],
     "filings": [
