@@ -48,13 +48,7 @@
         ]
       }
     ],
-    "signals": [
-      {
-        "signalType": "YEAR OF MIGRATION",
-        "signalValue": "2024",
-        "signalDescription": "cesa signal type"
-      }
-    ],
+    "signals": [],
     "filings": [
       {
         "icrCategory": "string",

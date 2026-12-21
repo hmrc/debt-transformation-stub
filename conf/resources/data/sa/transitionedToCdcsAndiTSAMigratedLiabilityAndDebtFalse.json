@@ -117,13 +117,7 @@
         ]
       }
     ],
-    "signals": [
-      {
-        "signalType": "YEAR OF MIGRATION",
-        "signalValue": "2024",
-        "signalDescription": "ETMP ITSA MigraTed signal type"
-      }
-    ],
+    "signals": [],
     "filings": [
       {
         "icrCategory": "ZR01",
